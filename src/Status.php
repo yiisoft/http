@@ -454,7 +454,7 @@ final class Status
     public const NETWORK_AUTHENTICATION_REQUIRED = 511;
 
     /**
-     * @var array list of HTTP status texts
+     * @var array<int, string> list of HTTP status texts
      */
     public const TEXTS = [
         self::CONTINUE => 'Continue',

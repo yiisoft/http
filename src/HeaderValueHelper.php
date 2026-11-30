@@ -34,7 +34,7 @@ use const SORT_STRING;
 /**
  * `HeaderValueHelper` parses the header value parameters.
  *
- * @psalm-type QFactorHeader = array{q: float}&non-empty-array<array-key, string>
+ * @phpstan-type QFactorHeader = array{q: float, ...<int|string, string>}
  */
 final class HeaderValueHelper
 {
@@ -75,7 +75,7 @@ final class HeaderValueHelper
      * @param bool $lowerCaseParameter Whether should cast header parameter name to lowercase.
      * @param bool $lowerCaseParameterValue Whether should cast header parameter value to lowercase.
      *
-     * @return string[] First element is the value, and key-value are the parameters.
+     * @return array{0: string, ...<int|string, string>}|array{} First element is the value, and key-value are the parameters.
      */
     public static function getValueAndParameters(
         string $headerValue,
@@ -95,7 +95,6 @@ final class HeaderValueHelper
         if (count($parts) === 1) {
             return $output;
         }
-        /** @psalm-var array{0:string,1:string} $parts */
 
         return $output + self::getParameters($parts[1], $lowerCaseParameter, $lowerCaseParameterValue);
     }
@@ -110,8 +109,6 @@ final class HeaderValueHelper
      * @param bool $lowerCaseParameterValue Whether should cast header parameter value to lowercase.
      *
      * @return string[] Key-value are the parameters.
-     *
-     * @psalm-return array<string,string>
      */
     public static function getParameters(
         string $headerValueParameters,
@@ -155,7 +152,6 @@ final class HeaderValueHelper
                         return '';
                     }
 
-                    /** @psalm-suppress MixedArrayAssignment False-positive error */
                     $output[$key] = $lowerCaseParameterValue ? mb_strtolower($value) : $value;
 
                     return '';
@@ -186,10 +182,7 @@ final class HeaderValueHelper
      * @param bool $lowerCaseParameter Whether should cast header parameter name to lowercase.
      * @param bool $lowerCaseParameterValue Whether should cast header parameter value to lowercase.
      *
-     * @return array[] The q factor sorted list.
-     *
-     * @psalm-return list<QFactorHeader>
-     * @psalm-suppress MoreSpecificReturnType, LessSpecificReturnStatement Need for Psalm 4.30
+     * @return list<QFactorHeader> The q factor sorted list.
      */
     public static function getSortedValueAndParameters(
         $values,
@@ -209,7 +202,7 @@ final class HeaderValueHelper
                 throw new InvalidArgumentException('Values must be array of strings.');
             }
 
-            /** @psalm-suppress InvalidOperand Presume that `preg_split` never returns false here. */
+            /** @phpstan-ignore arrayUnpacking.nonIterable (Presume that `preg_split` never returns false here.) */
             $list = [...$list, ...preg_split('/\s*,\s*/', trim($headerValue), -1, PREG_SPLIT_NO_EMPTY)];
         }
 
@@ -267,11 +260,6 @@ final class HeaderValueHelper
         $output = self::getSortedValueAndParameters($values);
 
         usort($output, static function (array $a, array $b) {
-            /**
-             * @psalm-var QFactorHeader $a
-             * @psalm-var QFactorHeader $b
-             */
-
             if ($a['q'] !== $b['q']) {
                 // The higher q value wins
                 return $a['q'] > $b['q'] ? -1 : 1;
