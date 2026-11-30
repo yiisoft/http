@@ -1,11 +1,11 @@
 # Yii HTTP Change Log
 
-## 1.3.1 under development
+## 1.4.0 November 30, 2026
 
 - New #71: Add `QUERY` method constant (@sanya-misharin)
 - Chg #74: Replace Psalm with PHPStan (@vjik)
-- Enh #76: Add PHP 8.6 support (@vjik)
 - Enh #62: Explicitly import constants in "use" section (@mspirkov)
+- Enh #76: Add PHP 8.6 support (@vjik)
 
 ## 1.3.0 November 25, 2025
 
