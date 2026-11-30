@@ -3,6 +3,7 @@
 ## 1.3.1 under development
 
 - New #71: Add `QUERY` method constant (@sanya-misharin)
+- Chg #74: Replace Psalm with PHPStan (@vjik)
 - Enh #62: Explicitly import constants in "use" section (@mspirkov)
 
 ## 1.3.0 November 25, 2025
