@@ -34,7 +34,7 @@ use const SORT_STRING;
 /**
  * `HeaderValueHelper` parses the header value parameters.
  *
- * @phpstan-type QFactorHeader = array{q: float, ...<array-key, string>}
+ * @phpstan-type QFactorHeader = array{q: float, ...<int|string, string>}
  */
 final class HeaderValueHelper
 {
@@ -75,7 +75,7 @@ final class HeaderValueHelper
      * @param bool $lowerCaseParameter Whether should cast header parameter name to lowercase.
      * @param bool $lowerCaseParameterValue Whether should cast header parameter value to lowercase.
      *
-     * @return array{0: string, ...<string, string>}|array{} First element is the value, and key-value are the parameters.
+     * @return array{0: string, ...<int|string, string>}|array{} First element is the value, and key-value are the parameters.
      */
     public static function getValueAndParameters(
         string $headerValue,
@@ -108,7 +108,7 @@ final class HeaderValueHelper
      * @param bool $lowerCaseParameter Whether should cast header parameter name to lowercase.
      * @param bool $lowerCaseParameterValue Whether should cast header parameter value to lowercase.
      *
-     * @return array<string, string> Key-value are the parameters.
+     * @return string[] Key-value are the parameters.
      */
     public static function getParameters(
         string $headerValueParameters,
