@@ -1,5 +1,9 @@
 # Yii HTTP Change Log
 
+## 1.4.1 under development
+
+- no changes in this release.
+
 ## 1.4.0 November 30, 2026
 
 - New #71: Add `QUERY` method constant (@sanya-misharin)
