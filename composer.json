@@ -40,7 +40,8 @@
         "phpunit/phpunit": "^9.6.22",
         "rector/rector": "^2.0.10",
         "shipmonk/composer-dependency-analyser": "^1.8",
-        "spatie/phpunit-watcher": "^1.23.6"
+        "spatie/phpunit-watcher": "^1.23.6",
+        "yiisoft/code-style": "^1.1"
     },
     "autoload": {
         "psr-4": {
@@ -67,7 +68,9 @@
         }
     },
     "scripts": {
+        "cs-fix": "php-cs-fixer fix",
         "dependency-analyser": "composer-dependency-analyser",
+        "rector": "rector",
         "test": "phpunit --testdox --no-interaction",
         "test-watch": "phpunit-watcher watch"
     }
